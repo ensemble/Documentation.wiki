@@ -140,5 +140,5 @@ return array(
 );
 ```
 
-### Conclusion
+## Conclusion
 Routes and navigation play an important role in ensemble. It tries to make both transparent as possible, without interfering other 1st or 3rd party modules which do not use ensemble. Modules can plug into ensemble very easily, with great benefits. In a DRY way one module could provide content for multiple pages. With the right admin interface, end users can create websites in a few clicks. A last benefit is **ensemble keeps the implementation of the content to the modules**. It means a module could fetch content from a SQL database, external service, MongoDB, XML file on the file system or whatever format.
