@@ -107,6 +107,38 @@ A page has a route part as one of the properties. This means a page "About" has 
 
 Modules can provide parts of routes too. For example, you have a photo blog where you post every day another photo. In a normal zf2 application, such route might look like `/photoblog/:day`. In ensemble, a page can provide the `/photoblog` part where the module provides a configuration the kernel must append `/:day` as parameter. With this setup, it is also possible to create pages where the module provides child routes. The parser merges the route config from the page with the route supplied by the module.
 
-# The Load event
+An example can this simple blog: a root with a listing of articles and a child route to view an article:
 
-[tbd]
+```php
+<?php
+
+return array(
+    'cmf_routes' => array(
+        'blog' => array(  // This is the module identifier
+            'options' => array(
+                'defaults' => array(
+                    'controller' => 'Blog\Controller\ArticleController',
+                    'action'     => 'index'
+                ),
+            ),
+            'child_routes' => array(
+                'view' => array(
+                    'type'    => 'segment',
+                    'options' => array(
+                        'route'    => '/article/:id',
+                        'defaults' => array(
+                            'action' => 'view'
+                        ),
+                        'constraints' => array(
+                            'id' => '[0-9]+'
+                        ),
+                    ),
+                ),
+            ),
+        ),
+    ),
+);
+```
+
+### Conclusion
+Routes and navigation play an important role in ensemble. It tries to make both transparent as possible, without interfering other 1st or 3rd party modules which do not use ensemble. Modules can plug into ensemble very easily, with great benefits. In a DRY way one module could provide content for multiple pages. With the right admin interface, end users can create websites in a few clicks. A last benefit is **ensemble keeps the implementation of the content to the modules**. It means a module could fetch content from a SQL database, external service, MongoDB, XML file on the file system or whatever format.
