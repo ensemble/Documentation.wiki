@@ -97,6 +97,16 @@ interface MetaDataInterface
 
 The navigation walks through all pages (including children) and create a `Zend\Navigation\Navigation` object with all the pages and child pages. The navigation factory instantiates MVC pages and it uses the navigation title as label for the navigation object and the route.
 
-The current default implementation checks if the navigation property is set. If so, it returns that one, otherwise, it returns the title. The same holds for the descriptive title. The reasoning behind ...
+### Navigation and descriptive titles
+The current default implementation checks if the navigation property is set. If so, it returns that one, otherwise, it returns the title. The same holds for the descriptive title. The reasoning behind this is the idea to have optionally shorter titles for some pages. You might show the page title as "Frequently Asked Question", but obviously you want to abbreviate this to "FAQ" in your menu. Also, for example home pages have usually larger titles in the meta's `<title>` tag. For example, [www.zend.com](http://zend.com) has not "Zend" or "Home" as title, but "PHP Web Application Server - PHP Development tools - PHP Training - Zend.com". In this case, you might want to call the page "Home", but have a much longer descriptive title.
+
+## Routing
+The implementation of routing is made because of two requirements: route setup for pages and flexible routes for modules.
+
+A page has a route part as one of the properties. This means a page "About" has for example a route part `/about`. The About page has a sub page "Team", which has a route part `/team`. This results in a compiled route of the team page `/about/team`. The kernel recursively walks through all pages and parses routes for every page.
+
+Modules can provide parts of routes too. For example, you have a photo blog where you post every day another photo. In a normal zf2 application, such route might look like `/photoblog/:day`. In ensemble, a page can provide the `/photoblog` part where the module provides a configuration the kernel must append `/:day` as parameter. With this setup, it is also possible to create pages where the module provides child routes. The parser merges the route config from the page with the route supplied by the module.
 
 # The Load event
+
+[tbd]
