@@ -1,3 +1,6 @@
+Ensemble is a system based on Zend Framework 2. With a set of modules it provides a DRY way to create "pages" in a website. A Page in this context is a web address (URI) where, in Zend Framework 2 terms, a route is provided and some navigation configured. Ensemble concentrates around pages with content management involved. For example, static text pages, contact forms, blogs and portfolios are common scenarios for pages. In all examples, content management is involved, pages require routing and navigation and modules might be designed DRY to supply multiple pages with content from a single module.
+
+# Ensemble's kernel
 Ensemble centralizes all features around the kernel. The kernel is an opinionated ZF2 module where a page entity is used to build a site. Multiple pages build the so-called sitemap in a tree structure. This structure is used for both routing and navigation. The kernel uses events to direct the application flow and leverage ZF2 components as much as possible. Two important events are used throughout the application life cycle:
 
 ![Flow](http://juriansluiman.nl/caps/c15bae.png)
