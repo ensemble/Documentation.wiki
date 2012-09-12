@@ -1,9 +1,9 @@
-Ensemble is a system based on Zend Framework 2. With a set of modules it provides a DRY way to create "pages" in a website. A Page in this context is a web address (URI) where, in Zend Framework 2 terms, a route is provided and some navigation configured. Ensemble concentrates around pages with content management involved. For example, static text pages, contact forms, blogs and portfolios are common scenarios for pages. In all examples, content management is required, pages have routing and navigation and modules might be designed DRY to supply multiple pages with content from a single module.
+Ensemble is a system based on Zend Framework 2. With a set of modules it provides a DRY way to create "pages" in a website. A Page in this context is a web address (URI) where, in Zend Framework 2 terms, a route is provided and some navigation configured. Ensemble concentrates around pages with content management involved. For example, static text pages, contact forms, blogs and portfolios are common scenarios for pages. In all examples, content management is required, pages have routing & navigation and modules might be designed DRY to serve content for multiple pages from a single module.
 
-The goal for ensemble is to supply a Content Management Framework: it must be made easy to create content managed application with the option for application developers to create their own, custom Content Management System. Ensemble has the goal to make this setup flexible and powerful, without compromising 3rd party modules which already provide other kind of MVC structure (example: the routing of ZfcUser can reside next to the routing of pages in Ensemble).
+The goal for ensemble is to supply a Content Management Framework: it must be made easy to create content managed application with the option for application developers to create their own, custom Content Management System. Ensemble has the goal to make this setup flexible and powerful, without compromising 3rd party modules which already provide other kinds of MVC structures (example: the routing of ZfcUser can reside next to the routing of pages in Ensemble).
 
 # Ensemble's kernel
-Ensemble centralizes all features around a kernel. The kernel is an opinionated ZF2 module where a page entity is used to build a site. Multiple pages build the so-called sitemap in a tree structure. This structure is used for both routing and navigation. The kernel uses events to direct the application flow and leverage ZF2 components as much as possible. Two important events are used throughout the application life cycle:
+Ensemble centralizes all features around a _kernel_. The kernel is an opinionated ZF2 module where a page entity is used to build a site. Multiple pages build the so-called sitemap in a tree structure. This structure is used for both routing and navigation. The kernel uses events to direct the application flow and leverage ZF2 components as much as possible. Two important events are used throughout the application life cycle:
 
 ![Flow](http://juriansluiman.nl/caps/c15bae.png)
 
@@ -20,13 +20,8 @@ Some example listeners for the load event:
 2. Find the page in the navigation tree and mark it active
 3. Inject the title of the page into the `headTitle` view helper
 
-# Goal of the kernel
-The kernel must address the connection between a "Page" and a "Module". The page is an ensemble entity whereas the module is a ZF2 module providing content for this page. As an example in this RFC, a "MyText" module will be used where a page-specific text is loaded from the database and showed when this module is dispatched.
-
-Furthermore the kernel helps to reuse common site features as page titles, navigation structures and route assemblies.
-
-# The link between a page and a module
-A page is attached to a single module. One module can provide content for multiple pages. A page is aware of its module because of the module identifier. In above example, the MyText module will use an identifier "text", for example. A part of the interface of a page:
+# Link between page and module
+A page is attached to a single module. One module can provide content for multiple pages. A page is aware of its module because of a module property. The module property is a string value. The module can distinguish pages because the module can put a module identifier in the page.
 
 ```php
 <?php
@@ -40,8 +35,68 @@ interface PageInterface
 }
 ```
 
-In above example, the page connected to the MyText module, will output `text` when `$page->getModule()` is called. Because the module must be aware of a specific identifier, the `PageInterface::getModuleId()` is introduced. When for example an "About me" page is connected to the MyText module, the MyText module will display a text with id 23. When `$page->getModuleId()` is called, it will return `23`.
+For the kernel, several processes happen where the module provides configuration based on this module name. The page is also injected as parameter into the MvcEvent, so when a controller is dispatched, a module using ensemble's kernel can check the page id.
+
+A simple example for the latter:
+
+```php
+<?php
+
+namespace MyModule\Controller;
+
+use Zend\Mvc\Controller\AbstractActionController;
+use Zend\View\Model\ViewModel;
+
+class IndexController extends AbstractActionController
+{
+    public function indexAction()
+    {
+        $id   = $this->getEvent()->getParam('page')->getModuleId();
+        $text = $this->getRepository()->findById($id);
+
+        return new ViewModel(array('text' => $text));
+    }
+}
+```
+
+In above example, it is already clear modules using ensemble's kernel do not change much. The Module class is the same, they provide normal controllers and they are dispatched because of a route match just like other controllers. 
+
+**The only difference is that the ensemble kernel parses a list of routes, based on a collection of pages, and inject those into the router.** All these parsed routes simply point to a controller/action just like normal 3rd party controllers. This makes the system very powerful.
 
 # The Parse event
+Parsing now supplies with two default events: one for routing, one for navigation. For the sake of clarity, this RFC explains the navigation first.
+
+## Navigation
+The Page interface has a method to fetch a related meta data object:
+
+```php
+<?php
+
+interface PageInterface
+{
+    public function getParent();
+    public function getChildren();
+    public function hasChildren();
+
+    public function getRoute();
+    public function getMetaData();
+
+    // more methods here
+}
+
+interface MetaDataInterface
+{
+    public function getTitle();
+    public function getNavigationTitle();
+    public function getDescriptiveTitle();
+
+    public function getDescription();
+    public function getKeywords();
+}
+```
+
+The navigation walks through all pages (including children) and create a `Zend\Navigation\Navigation` object with all the pages and child pages. The navigation factory instantiates MVC pages and it uses the navigation title as label for the navigation object and the route.
+
+The current default implementation checks if the navigation property is set. If so, it returns that one, otherwise, it returns the title. The same holds for the descriptive title. The reasoning behind ...
 
 # The Load event
