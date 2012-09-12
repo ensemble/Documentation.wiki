@@ -1,11 +1,13 @@
 Ensemble is a system based on Zend Framework 2. With a set of modules it provides a DRY way to create "pages" in a website. A Page in this context is a web address (URI) where, in Zend Framework 2 terms, a route is provided and some navigation configured. Ensemble concentrates around pages with content management involved. For example, static text pages, contact forms, blogs and portfolios are common scenarios for pages. In all examples, content management is involved, pages require routing and navigation and modules might be designed DRY to supply multiple pages with content from a single module.
 
+The goal for ensemble is to supply a Content Management Framework: it must be made easy to create content managed application with the option for application developers to create their own, custom Content Management System. Ensemble has the goal to make this setup flexible and powerful, without compromising 3rd party modules which already provide other kind of MVC structure (example: the routing of ZfcUser can reside next to the routing of pages in Ensemble).
+
 # Ensemble's kernel
-Ensemble centralizes all features around the kernel. The kernel is an opinionated ZF2 module where a page entity is used to build a site. Multiple pages build the so-called sitemap in a tree structure. This structure is used for both routing and navigation. The kernel uses events to direct the application flow and leverage ZF2 components as much as possible. Two important events are used throughout the application life cycle:
+Ensemble centralizes all features around a kernel. The kernel is an opinionated ZF2 module where a page entity is used to build a site. Multiple pages build the so-called sitemap in a tree structure. This structure is used for both routing and navigation. The kernel uses events to direct the application flow and leverage ZF2 components as much as possible. Two important events are used throughout the application life cycle:
 
 ![Flow](http://juriansluiman.nl/caps/c15bae.png)
 
-# Goal of this module
+# Goal of the kernel
 The kernel must address the connection between a "Page" and a "Module". The page is an ensemble entity whereas the module is a ZF2 module providing content for this page. As an example in this RFC, a "MyText" module will be used where a page-specific text is loaded from the database and showed when this module is dispatched.
 
 Furthermore the kernel helps to reuse common site features as page titles, navigation structures and route assemblies.
