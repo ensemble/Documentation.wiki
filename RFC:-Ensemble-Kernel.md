@@ -142,3 +142,19 @@ return array(
 
 ## Conclusion
 Routes and navigation play an important role in ensemble. It tries to make both as transparent as possible, without interfering with other 1st or 3rd party modules which do not use ensemble. Modules can plug into ensemble very easily, with great benefits. In a DRY way one module could provide content for multiple pages. With the right admin interface, end users can create websites in a few clicks. A last benefit is **ensemble keeps the implementation of the content to the modules**. It means a module could fetch content from a SQL database, external service, MongoDB, XML file on the file system or whatever format.
+
+# Adapters
+The kernel is persistency-layer agnostic. As long as an adapter returns a `PageCollection` where a tree of `PageInterface` entities is stored, the kernel can work. There are two adapters planned: a Zend\Db adapter and a Doctrine adapter. Both provide 100% feature coverage of the ensemble kernel.
+
+In both modules an implementation of the `Ensemble\Kernel\Service\PageInterface` interface. A factory in the kernel is present to load this implementation under the service name `Ensemble\Kernel\Service\Page`. In the module configuration, the module must provide a FQCN under this key:
+
+```php
+<?php
+return array(
+    'ensemble_kernel' => array(
+        'page_service_class' => 'Ensemble\KernelDoctrineOrm\Service\Page',
+    ),
+);
+```
+
+The module provides a factory for the `Ensemble\KernelDoctrineOrm\Service\Page` service too. The kernel fetches this service, checks if the service implements the interface and returns it. This way, the kernel adapter can be switched
