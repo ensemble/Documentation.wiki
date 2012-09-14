@@ -64,7 +64,7 @@ In above example, it is already clear modules using ensemble's kernel do not cha
 **The only difference is that the ensemble kernel parses a list of routes, based on a collection of pages, and inject those into the router.** All these parsed routes simply point to a controller/action just like normal 3rd party controllers. This makes the system very powerful.
 
 # The Parse event
-Parsing now supplies with two default events: one for routing, one for navigation. For the sake of clarity, this RFC explains the navigation first.
+Parsing now supplies two default events: one for routing and one for navigation. For the sake of clarity, this RFC explains the navigation first.
 
 ## Navigation
 The Page interface has a method to fetch a related meta data object:
@@ -95,19 +95,19 @@ interface MetaDataInterface
 }
 ```
 
-The navigation walks through all pages (including children) and create a `Zend\Navigation\Navigation` object with all the pages and child pages. The navigation factory instantiates MVC pages and it uses the navigation title as label for the navigation object and the route.
+The navigation walks through all pages (including children) and creates a `Zend\Navigation\Navigation` object with all the pages and their child pages. The navigation factory instantiates MVC pages and it uses the navigation title as label for the navigation object and the route.
 
 ### Navigation and descriptive titles
-The current default implementation checks if the navigation property is set. If so, it returns that one, otherwise, it returns the title. The same holds for the descriptive title. The reasoning behind this is the idea to have optionally shorter titles for some pages. You might show the page title as "Frequently Asked Question", but obviously you want to abbreviate this to "FAQ" in your menu. Also, for example home pages have usually larger titles in the meta's `<title>` tag. For example, [www.zend.com](http://zend.com) has not "Zend" or "Home" as title, but "PHP Web Application Server - PHP Development tools - PHP Training - Zend.com". In this case, you might want to call the page "Home", but have a much longer descriptive title.
+The current default implementation checks if the navigation property is set. If so, it returns that one, otherwise, it returns the title. The same holds for the descriptive title. The reasoning behind this is the idea to have optionally shorter titles for some pages. You might show the page title as "Frequently Asked Question", but obviously you want to abbreviate this to "FAQ" in your menu. Also, for example home pages usually have larger titles in the markup's `<title>` tag. For example, [www.zend.com](http://zend.com) doesn't have "Zend" or "Home" as a title, but "PHP Web Application Server - PHP Development tools - PHP Training - Zend.com". In this case, you might want to call the page "Home", but have a much longer descriptive title.
 
 ## Routing
 The implementation of routing is made because of two requirements: route setup for pages and flexible routes for modules.
 
-A page has a route part as one of the properties. This means a page "About" has for example a route part `/about`. The About page has a sub page "Team", which has a route part `/team`. This results in a compiled route of the team page `/about/team`. The kernel recursively walks through all pages and parses routes for every page.
+A page has a route part as one of its properties. This means that the page "About" for example could have a route part `/about`. The About page has a sub-page named "Team", which has a route part `/team`. This results in a compiled route of the team page `/about/team`. The kernel recursively walks through all pages and parses routes for every page.
 
-Modules can provide parts of routes too. For example, you have a photo blog where you post every day another photo. In a normal zf2 application, such route might look like `/photoblog/:day`. In ensemble, a page can provide the `/photoblog` part where the module provides a configuration the kernel must append `/:day` as parameter. With this setup, it is also possible to create pages where the module provides child routes. The parser merges the route config from the page with the route supplied by the module.
+Modules can provide parts of routes too. For example, you have a photo blog where you post a new photo every day. In a normal zf2 application, such route might look like `/photoblog/:day`. In ensemble, a page can provide the `/photoblog` part of the route, where the module provides a configuration value telling the kernel to append `/:day` as a parameter. With this setup, it is also possible to create pages where the module provides child routes. The parser merges the route config from the page with the route supplied by the module.
 
-An example can this simple blog: a root with a listing of articles and a child route to view an article:
+As an example, take a look at this simple blog. It has a route that will list the articles and a child route that will display a specific article:
 
 ```php
 <?php
@@ -141,4 +141,4 @@ return array(
 ```
 
 ## Conclusion
-Routes and navigation play an important role in ensemble. It tries to make both transparent as possible, without interfering other 1st or 3rd party modules which do not use ensemble. Modules can plug into ensemble very easily, with great benefits. In a DRY way one module could provide content for multiple pages. With the right admin interface, end users can create websites in a few clicks. A last benefit is **ensemble keeps the implementation of the content to the modules**. It means a module could fetch content from a SQL database, external service, MongoDB, XML file on the file system or whatever format.
+Routes and navigation play an important role in ensemble. It tries to make both as transparent as possible, without interfering with other 1st or 3rd party modules which do not use ensemble. Modules can plug into ensemble very easily, with great benefits. In a DRY way one module could provide content for multiple pages. With the right admin interface, end users can create websites in a few clicks. A last benefit is **ensemble keeps the implementation of the content to the modules**. It means a module could fetch content from a SQL database, external service, MongoDB, XML file on the file system or whatever format.
