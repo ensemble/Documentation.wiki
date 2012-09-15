@@ -20,3 +20,26 @@ The route structure can be seen as two parts: `/admin/page/open/:id` is a first 
 ![Admin routing](http://juriansluiman.nl/caps/4e008a.png)
 
 With this setup, it is possible to use custom routes for modules (prerequisite #1), the forward does not modify anything about the Request (#2) and the return of the dispatched controller is handled by the framework (so, responses can be sent back, but the view model can be rendered too, #3).
+
+## Side bar tree
+Something about when and how the tree is rendered. Also a method that content module controllers have the option to turn the tree off on specific pages.
+
+# Page management
+Introduction
+
+## Update page settings
+Title, url, etc
+
+## Move page in tree
+Drag & drop
+
+## Delete a page
+Some text here
+
+## Create a page
+Modules have a manifest in which they announce what kind of pages they have. Selection is presented to user.
+
+# Widgets
+Admin dashboard. Per user a list of widgets is rendered. Modules can announce all their widgets just like the create-page manifest. Users have option to place them in the grid. Multi-column support, drag & drop, etc.
+
+Perhaps the widgets can be done outside the scope of ensemble and in an extension of ZfcAdmin itself.
