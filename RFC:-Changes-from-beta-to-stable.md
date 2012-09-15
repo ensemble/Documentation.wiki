@@ -61,7 +61,7 @@ This change makes it look more like the normal route setup (a key `router` and a
 
 3. (Owner: Jurian Sluiman; Status: not started) Removal of navigation listener and navigation parser from EnsembleKernel and creation of EnsembleNavigation with these two classes. In the future both kernel features and navigation features might be added and one module with both responsibilities might be too big for a single module.
 
-4. (Owner: unknown; Status: not started) Refactoring EnsembleAdmin to use ZfcAdmin. Hook into ZfcAdmin as a child route for the `PageController` and create a `zfc-admin/admin/index` with the current ensemble index view script. Create a `layout/admin` view script with the current ensemble layout view script.
+4. (Owner: Jurian; Status: **[done](https://github.com/ensemble/EnsembleAdmin/commit/0d785e056ef7cb342607d63bf130c07c24337b5b)**) Refactoring EnsembleAdmin to use ZfcAdmin. Hook into ZfcAdmin as a child route for the `PageController` and create a `zfc-admin/admin/index` with the current ensemble index view script. Create a `layout/admin` view script with the current ensemble layout view script.
 
 # Beta 1 → beta 2
 Planned deadline: *1 November 2012*
