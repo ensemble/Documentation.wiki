@@ -157,4 +157,4 @@ return array(
 );
 ```
 
-The module provides a factory for the `Ensemble\KernelDoctrineOrm\Service\Page` service too. The kernel fetches this service, checks if the service implements the interface and returns it. This way, the kernel adapter can be switched
+The module provides a factory for the `Ensemble\KernelDoctrineOrm\Service\Page` service too. The kernel fetches this service from the `page_service_class`, checks if the service implements the interface and returns it. This way, the call to a page service implementation keeps the same and the adapter modules can create their own factories for the service.
