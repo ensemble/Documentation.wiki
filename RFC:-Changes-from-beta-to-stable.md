@@ -31,7 +31,7 @@ return array(
 ```
 This change makes it look more like the normal route setup (a key `router` and a child key `routes`). This also groups all config from the kernel under the `ensemble_kernel` key.
 
-2. (Owner: Jurian Sluiman; Status: not started) Rename routes key for module **admin** configuration. Old config:
+2. (Owner: Jurian Sluiman; Status: **[done](https://github.com/ensemble/EnsembleAdmin/commit/85cd78ab781d959bfaf1ba47f96f97312ee28fb0)**) Rename routes key for module **admin** configuration. Old config:
 ```php
 <?php
 
