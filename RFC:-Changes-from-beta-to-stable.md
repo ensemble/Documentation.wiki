@@ -3,7 +3,7 @@ This page is simply a list of "todo" items. It is meant to give a quick overview
 # Now → beta 1
 Planned deadline: *20 April 2013*
 
-1. (Owner: Jurian Sluiman; Status: not started) Rename routes key for module configuration. Old config:
+1. (Owner: Jurian Sluiman; Status: **[done](https://github.com/ensemble/EnsembleKernel/commit/691eda26d16cc73c0943de4e1f3d623a64d01344)**) Rename routes key for module configuration. Old config:
 ```php
 <?php
 
