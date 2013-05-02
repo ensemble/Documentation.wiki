@@ -8,7 +8,7 @@ Ensemble is middleware and leverages the more fundamental framework [Zend Framew
 
 For who is ensemble?
 --------------------
-Ensemble is made for people who know to build php applications and know how to use ZF2 modules. Because of the simplicity of ensemble there is no thorough understanding required of ZF2, but a certain level is beneficial for the quality of the code. It is also possible to learn to use ZF2 by using ensemble as a base for your application.
+Ensemble is made for people who know how to build php applications and know how to use ZF2 modules. Because of the simplicity of ensemble there is no thorough understanding required of ZF2, but a certain level is beneficial for the quality of the code. It is also possible to learn to use ZF2 by using ensemble as a base for your application.
 
 In the future, a couple of modules not part of ensemble will be collected. Those modules will provide generic content blocks (like a page of text), to make it also easier for less experienced developers to get started with ensemble to create a customized CMS.
 
